@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --yellow:#fff4a8;
+  --purple:#a99bdc;
+  --ink:#534a78;
+  --paper:#fffdf2;
+  --pink:#f5c7d6;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:#171522;
+  color:var(--ink);
+  font-family:'Baloo 2',sans-serif;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+.stage {
+  width:min(920px,100%);
+  min-height:590px;
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  background:repeating-linear-gradient(
+    90deg,#fff7bc 0 17px,#fffdf0 17px 34px
+  );
+  box-shadow:0 24px 80px #0008;
+  border:8px solid #292537;
+}
+
+.stage:before {
+  content:'';
+  position:absolute;
+  inset:0 auto 0 0;
+  width:17%;
+  background:linear-gradient(135deg,#b6a5e5,#d4c6f1);
+  clip-path:polygon(0 0,100% 0,72% 20%,100% 40%,70% 65%,100% 100%,0 100%);
+  opacity:.8;
+  pointer-events:none;
+}
+
+.page {
+  position:relative;
+  z-index:1;
+  min-height:574px;
+  padding:42px clamp(20px,6vw,70px);
+  display:none;
+  animation:appear .55s ease both;
+}
+
+.page.active {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(12px); }
+  to { opacity:1;transform:none; }
+}
+
+h1,h2,p { margin-top:0; }
+
+h1 {
+  font-size:clamp(2.3rem,7vw,4.6rem);
+  line-height:1.02;
+  text-align:center;
+  color:#7666b2;
+  margin-bottom:14px;
+}
+
+h2 {
+  font-size:clamp(1.6rem,4vw,2.5rem);
+  text-align:center;
+  line-height:1.1;
+  color:#7666b2;
+}
+
+.sub {
+  font-size:1.2rem;
+  text-align:center;
+  max-width:560px;
+}
+
+.btn {
+  border:0;
+  border-radius:999px;
+  background:#8472c3;
+  color:white;
+  padding:11px 28px;
+  font:700 1.05rem 'Baloo 2';
+  cursor:pointer;
+  box-shadow:0 5px 0 #66549f;
+  transition:.18s;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+}
+
+.btn:active {
+  transform:translateY(2px);
+  box-shadow:0 2px 0 #66549f;
+}
+
+.btn.light {
+  background:#fff;
+  color:#7868ad;
+  box-shadow:0 5px 0 #ddd2f5;
+}
+
+.btn.pink {
+  background:#e8a9c1;
+  box-shadow:0 5px 0 #c77e9e;
+}
+
+.row {
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.tiny {
+  font:500 .85rem 'DM Sans';
+  color:#8a7db0;
+  text-align:center;
+}
+
+.login-card {
+  background:#fffefa;
+  border:1px solid #eee5d5;
+  border-radius:16px;
+  padding:30px;
+  width:min(380px,100%);
+  box-shadow:0 12px 35px #7569a522;
+  text-align:center;
+}
+
+.login-card input {
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #ddd5eb;
+  border-radius:9px;
+  font:1rem 'DM Sans';
+  margin:12px 0;
+  outline-color:#9b8bd2;
+}
+
+.dog {
+  font-size:6rem;
+  display:block;
+  margin:5px auto 0;
+}
+
+.speech {
+  font-size:clamp(1.5rem,4vw,2.3rem);
+  font-weight:800;
+  text-align:center;
+  max-width:650px;
+  line-height:1.1;
+}
+
+.sticker {
+  position:absolute;
+  font-size:2rem;
+  opacity:.8;
+}
+
+.s1 { top:22px;right:35px; }
+.s2 { bottom:25px;left:35px; }
+
+.birthday-title {
+  font-size:clamp(3.4rem,10vw,6rem);
+  letter-spacing:2px;
+  text-shadow:3px 3px #f1c6d6;
+  margin:0;
+}
+
+.photo-strip {
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+.photo {
+  width:clamp(90px,18vw,145px);
+  height:145px;
+  background:#fff;
+  padding:8px 8px 22px;
+  box-shadow:0 5px 12px #4c416033;
+  transform:rotate(var(--r));
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.photo .placeholder { font-size:3.4rem; }
+
+.upload {
+  font:500 .8rem 'DM Sans';
+  color:#7d70a6;
+  margin:8px auto;
+  display:block;
+  max-width:220px;
+}
+
+.memory-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  width:min(520px,100%);
+  margin:18px auto;
+}
+
+.memory {
+  aspect-ratio:1;
+  background:#fff;
+  padding:6px;
+  box-shadow:0 3px 9px #51466b33;
+  cursor:pointer;
+  overflow:hidden;
+}
+
+.memory img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.memory .placeholder {
+  height:100%;
+  display:grid;
+  place-items:center;
+  background:#f7e9ef;
+  font-size:2.2rem;
+}
+
+.gift-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  width:min(570px,100%);
+  margin:26px auto;
+}
+
+.gift {
+  border:0;
+  background:#ffffffb8;
+  border-radius:15px;
+  padding:14px 8px;
+  cursor:pointer;
+  color:#7868ad;
+  font:700 1rem 'Baloo 2';
+  box-shadow:0 5px 15px #655b8720;
+  transition:.2s;
+}
+
+.gift:hover {
+  transform:translateY(-5px) rotate(-2deg);
+  background:white;
+}
+
+.gift span {
+  display:block;
+  font-size:3rem;
+  margin-bottom:4px;
+}
+
+.letter {
+  background:#fffdf3;
+  padding:28px 25px;
+  width:min(570px,100%);
+  box-shadow:0 8px 25px #574d7925;
+  line-height:1.65;
+  font-size:1.1rem;
+  transform:rotate(-1deg);
+  white-space:pre-wrap;
+}
+
+.cassette {
+  background:#dcae42;
+  border-radius:18px;
+  padding:28px;
+  width:min(420px,100%);
+  color:#473a2c;
+  text-align:center;
+  box-shadow:inset 0 0 0 8px #edc65f,0 8px 20px #4d3c2522;
+}
+
+.tape-window {
+  height:85px;
+  background:#302d2b;
+  border:8px solid #f0ca69;
+  border-radius:8px;
+  margin:12px auto;
+  max-width:240px;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#171522c9;
+  display:none;
+  place-items:center;
+  padding:20px;
+  z-index:10;
+}
+
+.modal.show { display:grid; }
+
+.modalbox {
+  width:min(600px,100%);
+  background:#fff8c7;
+  border-radius:18px;
+  padding:28px;
+  text-align:center;
+  position:relative;
+}
+
+.close {
+  position:absolute;
+  right:14px;
+  top:10px;
+  border:0;
+  background:none;
+  font-size:1.7rem;
+  cursor:pointer;
+  color:#7868ad;
+}
+
+.final-note {
+  font-size:clamp(1.5rem,4vw,2.4rem);
+  text-align:center;
+  max-width:650px;
+  line-height:1.2;
+  font-weight:700;
+}
+
+.heart { color:#e89bb6; }
+
+@media(max-width:560px) {
+  body { padding:7px; }
+  .stage { border-width:5px;border-radius:15px; }
+  .page { min-height:620px;padding:35px 17px; }
+  .memory-grid { gap:7px; }
+  .gift-grid { gap:8px; }
+  .gift span { font-size:2.5rem; }
+  .photo { height:115px; }
+  .stage:before { width:12%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+
+<!-- LOGIN PAGE -->
+<section class="page active" id="login">
+  <span class="sticker s1">✦</span>
+
+  <div class="login-card">
+    <div style="font-size:2.5rem">🎀</div>
+    <h2 style="margin:5px 0">A little surprise</h2>
+    <p class="tiny">Happy Birthday ♡</p>
+
+    <form id="loginForm">
+      <input id="password" type="password"
+        placeholder="Enter the secret password"
+        aria-label="Password">
+
+      <button class="btn" type="submit">
+        Open my surprise
+      </button>
+    </form>
+
+    <p class="tiny" id="loginHint">
+      Hint: try <b>Your nickname by me</b>
+    </p>
+  </div>
+
+  <span class="sticker s2">♡</span>
+</section>
+
+<!-- QUESTION PAGE -->
+<section class="page" id="ask">
+  <span class="sticker s1">⭐</span>
+
+  <div class="dog">🐶</div>
+
+  <p class="speech">
+    Hey! I made something for you…
+    <br>do you wanna see it?
+  </p>
+
+  <div class="row">
+    <button class="btn" onclick="go('good')">Yes! ♡</button>
+    <button class="btn light" id="noBtn">No</button>
+  </div>
+
+  <p class="tiny">Choose wisely hehe</p>
+</section>
+
+<!-- YES PAGE -->
+<section class="page" id="good">
+  <div class="dog">🐶💐</div>
+
+  <p class="speech">That's a good girl! ♡</p>
+
+  <p class="sub">
+    I knew you'd say yes. There's something special waiting for you!
+  </p>
+
+  <button class="btn" onclick="go('birthday')">
+    Click here ✨
+  </button>
+</section>
+
+<!-- BIRTHDAY PAGE -->
+<section class="page" id="birthday">
+  <span class="sticker s1">✦ ✧</span>
+
+  <div style="font-size:1.5rem">🎉 🧸 🎀</div>
+
+  <h1 class="birthday-title">
+    HAPPY<br>BIRTHDAY!
+  </h1>
+
+  <p class="sub">
+    Today is all about you. Here's a little collection of love and memories.
+  </p>
+
+  <div class="photo-strip">
+    <div class="photo" style="--r:-5deg">
+      <span class="placeholder">🐻</span>
+    </div>
+
+    <div class="photo" style="--r:3deg">
+      <span class="placeholder">🌷</span>
+    </div>
+
+    <div class="photo" style="--r:-2deg">
+      <span class="placeholder">💗</span>
+    </div>
+  </div>
+
+  <label class="upload">
+    Add your photos (optional)
+    <input type="file" accept="image/*" multiple id="photoUpload">
+  </label>
+
+  <button class="btn" onclick="go('memories')">
+    Let's see our memories ♡
+  </button>
+
+  <span class="sticker s2">♡</span>
+</section>
+
+<!-- MEMORIES PAGE -->
+<section class="page" id="memories">
+  <h1 style="font-size:3rem">Memories</h1>
+
+  <p class="sub">
+    Little moments that deserve to stay forever.
+  </p>
+
+  <div class="memory-grid" id="memoryGrid">
+    <div class="memory"><div class="placeholder">📸</div></div>
+    <div class="memory"><div class="placeholder">🌸</div></div>
+    <div class="memory"><div class="placeholder">🧸</div></div>
+    <div class="memory"><div class="placeholder">💗</div></div>
+    <div class="memory"><div class="placeholder">🎀</div></div>
+    <div class="memory"><div class="placeholder">✨</div></div>
+  </div>
+
+  <label class="upload">
+    Choose photos for the memory wall
+    <input type="file" id="memoryUpload" accept="image/*" multiple>
+  </label>
+
+  <button class="btn" onclick="go('gifts')">
+    A few little gifts for you →
+  </button>
+</section>
+
+<!-- GIFTS PAGE -->
+<section class="page" id="gifts">
+  <h1 style="font-size:clamp(2.5rem,7vw,4rem)">
+    Just for you ♡
+  </h1>
+
+  <p class="sub">Click on each item to open it!</p>
+
+  <div class="gift-grid">
+    <button class="gift" onclick="openGift('camera')">
+      <span>📷</span>Memories
+    </button>
+
+    <button class="gift" onclick="openGift('letter')">
+      <span>💌</span>A letter
+    </button>
+
+    <button class="gift" onclick="openGift('tape')">
+      <span>📼</span>A playlist
+    </button>
+  </div>
+
+  <p class="tiny">
+    There is a little surprise inside each one.
+  </p>
+
+  <button class="btn" onclick="go('final')">
+    One last thing…
+  </button>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="page" id="final">
+  <div class="dog">🐶</div>
+
+  <p class="final-note">
+    May all the good things you've been waiting for finally find you this year!
+    <span class="heart">♥</span>
+  </p>
+
+  <h2>Happy Birthday!</h2>
+
+  <p class="sub">
+    Keep smiling, keep shining, and never stop being you.
+  </p>
+
+  <button class="btn" onclick="go('login')">
+    Replay the surprise ↻
+  </button>
+</section>
+
+</div>
+
+<!-- POPUP MODAL -->
+<div class="modal" id="modal"
+  onclick="if(event.target===this)closeGift()">
+
+  <div class="modalbox">
+    <button class="close" onclick="closeGift()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+
+// PAGE NAVIGATION
+const pages = [
+  'login',
+  'ask',
+  'good',
+  'birthday',
+  'memories',
+  'gifts',
+  'final'
+];
+
+function go(id) {
+  pages.forEach(p =>
+    document.getElementById(p)
+      .classList.toggle('active',p===id)
+  );
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// PASSWORD CHECK
+document.getElementById('loginForm')
+.addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const v = document.getElementById('password')
+    .value.trim().toLowerCase();
+
+  if(v==='moon'||v==='love'||v==='priyuu') {
+    go('ask');
+  } else {
+    document.getElementById('loginHint')
+      .textContent='Not quite! Hint: try “your nickname by me” ♡';
+  }
+});
+
+// NO BUTTON INTERACTION
+const no = document.getElementById('noBtn');
+
+no.addEventListener('mouseenter',()=>{
+  no.style.position='relative';
+  no.style.left=(Math.random()*130-65)+'px';
+  no.style.top=(Math.random()*45-22)+'px';
+});
+
+no.addEventListener('click',()=>{
+  no.textContent='Are you sure?';
+});
+
+// GIFT INTERACTIONS
+function openGift(which) {
+  const c = document.getElementById('modalContent');
+
+  if(which==='camera') {
+    c.innerHTML=`
+      <h2>📷 Little memories</h2>
+      <p class="sub">
+        The best memories are the ones that make us smile.
+        Add your favourite photos to the memory wall!
+      </p>
+      <button class="btn"
+        onclick="closeGift();go('memories')">
+        See memories
+      </button>
+    `;
+  }
+
+  else if(which==='letter') {
+    c.innerHTML=`
+      <h2>💌 A little letter</h2>
+
+      <div class="letter">Dear you,
+
+I hope this birthday brings you a hundred reasons to smile.
+Thank you for being exactly who you are.
+
+May this new year of your life be full of beautiful surprises,
+happy moments, new adventures and dreams coming true.
+
+You deserve all the good things coming your way.
+Never forget how special you are.
+
+With lots of love,
+Your favourite person ♡</div>
+    `;
+  }
+
+  else {
+    c.innerHTML=`
+      <h2>📼 Your little playlist</h2>
+
+      <div class="cassette">
+        <b>HAPPY DAY MIX</b>
+        <div class="tape-window"></div>
+        <span>♫ ♫ ♫</span>
+        <p>Good vibes only!</p>
+      </div>
+
+      <p class="tiny">
+        Put on your favourite songs and enjoy your day.
+      </p>
+    `;
+  }
+
+  document.getElementById('modal')
+    .classList.add('show');
+}
+
+function closeGift() {
+  document.getElementById('modal')
+    .classList.remove('show');
+}
+
+// G UPLOAD
+function addImages(input,target) {
+  const files=[...input.files];
+  const grid=document.getElementById(target);
+
+  files.slice(0,9).forEach(file=>{
+    const url=URL.createObjectURL(file);
+    const el=document.createElement('div');
+
+    el.className=target==='memoryGrid'
+      ?'memory':'photo';
+
+    const img=document.createElement('img');
+    img.src=url;
+    img.alt='Your photo';
+
+    el.replaceChildren(img);
+    grid.appendChild(el);
+  });
+}
+
+document.getElementById('memoryUpload')
+.addEventListener('change',e=>{
+  addImages(e.target,'memoryGrid');
+});
+
+document.getElementById('photoUpload')
+.addEventListener('change',e=>{
+  const strip=document.querySelector('.photo-strip');
+
+  [...e.target.files].slice(0,3).forEach((file,i)=>{
+    const el=strip.children[i];
+
+    if(el) {
+      const img=document.createElement('img');
+      img.src=URL.createObjectURL(file);
+      img.alt='Birthday photo';
+      el.replaceChildren(img);
+    }
+  });
+});
+
+// ESCAPE KEY CLOSES POPUP
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeGift();
+});
+
+</script>
+
+</body>
+</html>
